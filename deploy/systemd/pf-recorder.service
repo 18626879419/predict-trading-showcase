@@ -1,0 +1,16 @@
+[Unit]
+Description=Market data recorder (read-only)
+After=network-online.target chrony.service
+Wants=network-online.target
+
+[Service]
+User=pf
+ExecStart=/opt/pf/app/deploy/run_recorder.sh
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=10
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target

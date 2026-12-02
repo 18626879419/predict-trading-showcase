@@ -1,0 +1,16 @@
+# 示例：对外只读静态页的沙箱化（DynamicUser + 只读文件系统 + 隔离交易目录 + 内存上限）
+[Unit]
+Description=Read-only static report pages (sandboxed)
+After=network.target
+[Service]
+Environment=VPN_IP=127.0.0.1
+ExecStart=/usr/bin/python3 -m http.server 8090 --bind ${VPN_IP} --directory /opt/static-web
+DynamicUser=yes
+ProtectSystem=strict
+ProtectHome=yes
+InaccessiblePaths=/opt/pf /root
+NoNewPrivileges=yes
+MemoryMax=64M
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target

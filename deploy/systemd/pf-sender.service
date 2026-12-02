@@ -1,0 +1,14 @@
+[Unit]
+Description=Go order sender sidecar: controller submits orders via unix socket; falls back to Python when unavailable
+After=network-online.target
+
+[Service]
+User=pf
+Environment=PF_PARAM_API_KEY=/app/api_key PF_PARAM_WALLET_PK=/app/wallet_pk
+ExecStart=/opt/pf/app/deploy/run_sender.sh -sock /opt/pf/live/send.sock -keepalive 5s -lanes 4
+Restart=always
+RestartSec=2
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target
